@@ -1,0 +1,18 @@
+[package]
+name = "winauth"
+description = "Windows Authentication in Rust (NTLMv2), vendored from winauth 0.0.5"
+repository = "https://github.com/steffengy/winauth-rs"
+version = "0.0.5-tiberius.1"
+authors = ["Steffen Butzer <steffen.butzer@outlook.com>"]
+license = "MIT/Apache-2.0"
+edition = "2018"
+publish = false
+
+[dependencies]
+bitflags = "1.1"
+byteorder = "1.2.0"
+getrandom = "0.3"
+md5 = "0.6.1"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["winerror", "sspi"] }
